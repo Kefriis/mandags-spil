@@ -26,4 +26,12 @@ builder.Services.AddSingleton<StorageService>();
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
+builder.Services.AddScoped(sp =>
+{
+    var backendUrl = sp.GetRequiredService<IConfiguration>()["backendUrl"]
+        ?? throw new InvalidOperationException("The 'backendUrl' setting is missing from appsettings.json.");
+
+    return new WeaponApiClient(new HttpClient { BaseAddress = new Uri(backendUrl) });
+});
+
 await builder.Build().RunAsync();

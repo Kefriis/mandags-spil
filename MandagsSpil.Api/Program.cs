@@ -1,6 +1,10 @@
+using System.Text.Json.Serialization;
+using MandagsSpil.Api.Endpoints;
 using MandagsSpil.Api.Hubs;
+using MandagsSpil.Api.Infrastructure.Persistence;
 using MandagsSpil.Api.Services;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +13,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
+
 builder.Services.AddSingleton<LobbyStateService>();
+
+builder.Services.AddDbContext<WeaponDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Weapons")));
+
+builder.Services.AddScoped<IWeaponService, WeaponService>();
 
 builder.Services.AddSignalR();
 
@@ -34,6 +48,8 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 app.MapGet("/cod2/classes", (LobbyStateService lobbyStateService) => lobbyStateService.ClassesByNation);
+
+app.MapWeaponsEndpoints();
 
 // Configure the HTTP request pipeline.
 app.UseSwagger();
