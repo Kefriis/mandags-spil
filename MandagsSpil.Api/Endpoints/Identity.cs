@@ -6,8 +6,6 @@ using MandagsSpil.Api.Interfaces;
 using MandagsSpil.Api.Models;
 using MandagsSpil.Shared.Contracts.Identity;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.WebUtilities;
 
 namespace MandagsSpil.Api.Endpoints;
 
