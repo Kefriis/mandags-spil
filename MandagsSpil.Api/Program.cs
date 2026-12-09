@@ -21,7 +21,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 builder.Services.AddSingleton<LobbyStateService>();
 
 builder.Services.AddDbContext<WeaponDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Weapons")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Weapons")));
 
 builder.Services.AddScoped<IWeaponService, WeaponService>();
 
